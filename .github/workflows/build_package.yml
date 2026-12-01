@@ -29,8 +29,10 @@ jobs:
         run: |
           composer dump-env prod
           bin/console about --env=prod
-          bin/console doctrine:database:create
-          bin/console doctrine:migrations:migrate
+          # bin/console doctrine:database:create # does not work in GitHub Actions
+          mkdir -p var
+          touch var/data.db
+          bin/console doctrine:migrations:migrate --no-interaction
           bin/console seed:load
           bin/console asset-map:compile
           bin/console cache:clear --env=prod
