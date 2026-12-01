@@ -505,9 +505,6 @@
     "symfony/polyfill-mbstring": {
         "version": "v1.23.0"
     },
-    "symfony/polyfill-uuid": {
-        "version": "v1.23.0"
-    },
     "symfony/process": {
         "version": "v5.3.2"
     },
