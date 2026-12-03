@@ -2,9 +2,6 @@
 
 namespace App\Controller\Admin;
 
-use App\Entity\Config;
-use App\Entity\Geraet;
-use App\Entity\Parameter;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
@@ -42,11 +39,10 @@ class DashboardController extends AbstractDashboardController
     public function configureMenuItems(): iterable
     {
         // yield MenuItem::linktoDashboard('Dashboard', 'fa fa-home');
-        // yield MenuItem::linkToCrud('The Label', 'fas fa-list', EntityClass::class);
         yield MenuItem::linktoRoute('Back to the website', 'fas fa-home', 'index');
-        yield MenuItem::linkToCrud('Geraete', 'fas fa-circle-radiation', Geraet::class);
-        yield MenuItem::linkToCrud('Config', 'fas fa-gear', Config::class);
-        yield MenuItem::linkToCrud('Parameter', 'fas fa-list-check', Parameter::class)
+        yield MenuItem::linkTo(GeraetCrudController::class, 'Geraete', 'fas fa-circle-radiation');
+        yield MenuItem::linkTo(ConfigCrudController::class, 'Config', 'fas fa-gear');
+        yield MenuItem::linkTo(ParameterCrudController::class, 'Parameter', 'fas fa-list-check')
             ->setQueryParameter('filters[geraet][comparison]', '=')
             ->setQueryParameter('filters[geraet][value]', '1')
         ;
