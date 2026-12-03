@@ -32,6 +32,10 @@ jobs:
           # bin/console doctrine:database:create # does not work in GitHub Actions
           mkdir -p var
           touch var/data.db
+          git rev-parse HEAD
+          git ls-files migrations config/packages/doctrine_migrations.yaml
+          APP_ENV=prod APP_DEBUG=0 bin/console debug:config doctrine_migrations
+          APP_ENV=prod APP_DEBUG=0 bin/console doctrine:migrations:list --no-interaction          
           bin/console doctrine:migrations:migrate --no-interaction
           bin/console seed:load
           bin/console asset-map:compile
