@@ -1,6 +1,6 @@
-# config/packages/twig_component.yaml
+# yaml-language-server: $schema=../schema.json
 twig_component:
-  anonymous_template_directory: 'components/'
-  defaults:
-    # Namespace & directory for components
-    App\Twig\Components\: 'components/'
+    anonymous_template_directory: 'components/'
+    defaults:
+        # Namespace & directory for components
+        App\Twig\Components\: 'components/'
